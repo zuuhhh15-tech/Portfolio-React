@@ -13,6 +13,8 @@ import {
 import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaGitAlt } from 'react-icons/fa';
 import { SiMongodb, SiExpress, SiTailwindcss } from 'react-icons/si';
 import { motion } from 'framer-motion';
+import skills from '../data/skills.json';
+import profile from '../data/profile.json';
 
 const MotionBox = motion(Box);
 
@@ -32,17 +34,17 @@ const SkillCard = ({ icon, name, color }) => (
 );
 
 const About = () => {
-    const skills = [
-        { icon: FaReact, name: 'React', color: '#61DAFB' },
-        { icon: FaNodeJs, name: 'Node.js', color: '#339933' },
-        { icon: FaJs, name: 'JavaScript', color: '#F7DF1E' },
-        { icon: FaHtml5, name: 'HTML5', color: '#E34F26' },
-        { icon: FaCss3Alt, name: 'CSS3', color: '#1572B6' },
-        { icon: SiMongodb, name: 'MongoDB', color: '#47A248' },
-        { icon: SiExpress, name: 'Express', color: '#000000' },
-        { icon: FaGitAlt, name: 'Git', color: '#F05032' },
-        { icon: SiTailwindcss, name: 'Tailwind', color: '#06B6D4' },
-    ];
+    const iconMap = {
+        FaReact,
+        FaNodeJs,
+        FaHtml5,
+        FaCss3Alt,
+        FaJs,
+        FaGitAlt,
+        SiMongodb,
+        SiExpress,
+        SiTailwindcss,
+    };
 
     return (
         <Box minH="calc(100vh - 200px)" py={16}>
@@ -60,7 +62,7 @@ const About = () => {
                             About Me
                         </Heading>
                         <Text fontSize="xl" color="gray.600" maxW="3xl" mx="auto">
-                            Passionate web developer dedicated to creating exceptional digital experiences
+                            {profile.headline}
                         </Text>
                     </Box>
 
@@ -70,9 +72,10 @@ const About = () => {
                             Technical Skills
                         </Heading>
                         <SimpleGrid columns={{ base: 2, sm: 3, md: 4, lg: 5 }} spacing={6}>
-                            {skills.map((skill, index) => (
-                                <SkillCard key={index} {...skill} />
-                            ))}
+                            {skills.map((skill, index) => {
+                                const IconComp = iconMap[skill.icon] || FaReact;
+                                return <SkillCard key={index} icon={IconComp} name={skill.name} color={skill.color} />;
+                            })}
                         </SimpleGrid>
                     </Box>
 
@@ -99,16 +102,16 @@ const About = () => {
                             </HStack>
                             <Stack spacing={2}>
                                 <Text fontWeight="bold" fontSize="lg" color="purple.600">
-                                    NFC University Multan
+                                    {profile.education.institution}
                                 </Text>
                                 <Badge colorScheme="purple" fontSize="md" w="fit-content">
-                                    GPA: 3.5
+                                    GPA: {profile.education.gpa}
                                 </Badge>
                                 <Text color="gray.600">
-                                    Bachelor's in Computer Science
+                                    {profile.education.degree}
                                 </Text>
                                 <Text fontSize="sm" color="gray.500">
-                                    Focused on web technologies, software engineering, and database systems
+                                    {profile.education.focus}
                                 </Text>
                             </Stack>
                         </MotionBox>
@@ -138,17 +141,16 @@ const About = () => {
                             </HStack>
                             <Stack spacing={2}>
                                 <Text fontWeight="bold" fontSize="lg" color="pink.600">
-                                    Web Developer
+                                    {profile.experienceSummary.title}
                                 </Text>
                                 <Badge colorScheme="pink" fontSize="md" w="fit-content">
-                                    2 Years Experience
+                                    {profile.experienceSummary.years}
                                 </Badge>
                                 <Text color="gray.600">
-                                    Full Stack Development
+                                    {profile.experienceSummary.area}
                                 </Text>
                                 <Text fontSize="sm" color="gray.500">
-                                    Building responsive web applications using modern technologies like React, Node.js, and
-                                    MongoDB. Experienced in both frontend and backend development.
+                                    {profile.experienceSummary.description}
                                 </Text>
                             </Stack>
                         </MotionBox>

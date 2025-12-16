@@ -1,0 +1,20 @@
+[
+  {
+    "year": "2022 - Present",
+    "title": "Full Stack Web Developer",
+    "company": "Freelance",
+    "description": "Developing responsive web applications using React, Node.js, and MongoDB. Working with clients to build custom solutions and deliver high-quality products."
+  },
+  {
+    "year": "2021 - 2022",
+    "title": "Frontend Developer",
+    "company": "Tech Startup",
+    "description": "Built user interfaces for web applications using React and modern CSS frameworks. Collaborated with design team to implement pixel-perfect designs."
+  },
+  {
+    "year": "2020 - 2021",
+    "title": "Junior Web Developer",
+    "company": "Digital Agency",
+    "description": "Started my professional journey as a web developer. Worked on various client projects, learning best practices and modern web development technologies."
+  }
+]
